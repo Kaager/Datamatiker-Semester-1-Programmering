@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Pr30_WPFCommandBinding.ViewModels;
 
 namespace Pr30_WPFCommandBinding
 {
@@ -16,9 +17,13 @@ namespace Pr30_WPFCommandBinding
     /// </summary>
     public partial class MainWindow : Window
     {
+
+        MainViewModel mvm = new();
+
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = mvm;
         }
     }
 }

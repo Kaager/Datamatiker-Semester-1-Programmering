@@ -8,8 +8,17 @@ namespace Pr30_WPFCommandBinding.ViewModels
 {
     public class MainViewModel
     {
-        private ProductRepo _productRepo = new();
-        public ObservableCollection<ProductViewModel> ProductsVM = new();
+        private ProductRepo _productRepo;
+        public ObservableCollection<ProductViewModel> ProductsVM { get; set; }
 
+        public MainViewModel()
+        {
+            _productRepo = new();
+            ProductsVM = new();
+            foreach (Product p in _productRepo.products)
+            {
+                ProductsVM.Add(new ProductViewModel(p));
+            }
+        }
     }
 }

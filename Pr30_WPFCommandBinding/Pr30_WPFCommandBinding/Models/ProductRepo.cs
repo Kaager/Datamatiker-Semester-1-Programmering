@@ -6,7 +6,7 @@ namespace Pr30_WPFCommandBinding.Models
 {
     public class ProductRepo
     {
-        public List<Product> products;
+        public List<Product> products { get; set; }
         private int _nextID = 1;
 
         public ProductRepo()
