@@ -4,7 +4,9 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Windows.Input;
 using WPFAndMVVM2.Models;
+using WPFAndMVVM2.ViewModels.Commands;
 
 namespace WPFAndMVVM2.ViewModels
 {
@@ -56,5 +58,10 @@ namespace WPFAndMVVM2.ViewModels
         protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
+        
+
+
+
+        public ICommand DeletePersonCommand { get; } = new DeletePersonCommand();
     }
 }

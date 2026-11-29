@@ -35,9 +35,5 @@ namespace WPFAndMVVM2
             PersonsListBox.ScrollIntoView(mvm.SelectedPersonVM);
         }
 
-        private void deletePersonButton_Click(object sender, RoutedEventArgs e)
-        {
-            mvm.DeleteSelectedPerson();
-        }
     }
 }
