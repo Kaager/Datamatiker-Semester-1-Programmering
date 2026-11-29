@@ -23,6 +23,7 @@
         <Label Content="Price:" HorizontalAlignment="Left" Margin="362,217,0,0" VerticalAlignment="Top"/>
         <TextBox x:Name="NameTextBox" Text="{Binding SelectedProductVM.Name, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="430,163,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
         <TextBox x:Name="PriceTextBox" Text="{Binding SelectedProductVM.Price, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="430,221,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <Button x:Name="NewProductButton" Command="{Binding Path=NewProductCommand}" CommandParameter="{Binding}" Content="New Product" HorizontalAlignment="Left" Margin="120,310,0,0" VerticalAlignment="Top" Height="77" Width="246"/>
 
     </Grid>
 </Window>
