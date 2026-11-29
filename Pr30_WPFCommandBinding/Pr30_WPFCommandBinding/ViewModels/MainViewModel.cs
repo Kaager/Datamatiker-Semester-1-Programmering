@@ -31,6 +31,7 @@ namespace Pr30_WPFCommandBinding.ViewModels
         }
 
         public ICommand NewProductCommand { get; } = new NewProduct();
+        public ICommand DeleteProductCommand { get; } = new DeleteProduct();
 
         public MainViewModel()
         {
@@ -48,6 +49,12 @@ namespace Pr30_WPFCommandBinding.ViewModels
             ProductViewModel newP = new(_productRepo.products[^1]);
             ProductsVM.Add(newP);
             SelectedProductVM = newP;
+        }
+
+        public void DeleteProduct()
+        {
+            _productRepo.products.Remove(SelectedProductVM.TheProduct);
+            ProductsVM.Remove(SelectedProductVM);
         }
     }
 }
