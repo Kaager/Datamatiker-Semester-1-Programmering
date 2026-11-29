@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        <ListBox x:Name="ProductListBox" ItemsSource="{Binding Path=ProductsVM}" Margin="59,66,321,217">
+        <ListBox x:Name="ProductListBox" ItemsSource="{Binding Path=ProductsVM}" SelectedItem="{Binding SelectedProductVM}" Margin="58,123,486,160">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Orientation="Horizontal">
@@ -18,6 +18,11 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
+        <Label Content="Products:" HorizontalAlignment="Left" Margin="58,97,0,0" VerticalAlignment="Top"/>
+        <Label Content="Name:" HorizontalAlignment="Left" Margin="362,159,0,0" VerticalAlignment="Top"/>
+        <Label Content="Price:" HorizontalAlignment="Left" Margin="362,217,0,0" VerticalAlignment="Top"/>
+        <TextBox x:Name="NameTextBox" Text="{Binding SelectedProductVM.Name}" HorizontalAlignment="Left" Margin="430,163,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <TextBox x:Name="PriceTextBox" Text="{Binding SelectedProductVM.Price}" HorizontalAlignment="Left" Margin="430,221,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
 
     </Grid>
 </Window>

@@ -10,6 +10,7 @@ namespace Pr30_WPFCommandBinding.ViewModels
     {
         private ProductRepo _productRepo;
         public ObservableCollection<ProductViewModel> ProductsVM { get; set; }
+        public ProductViewModel SelectedProductVM { get; set; }
 
         public MainViewModel()
         {
