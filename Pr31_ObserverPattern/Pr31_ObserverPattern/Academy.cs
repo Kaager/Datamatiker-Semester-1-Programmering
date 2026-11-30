@@ -4,10 +4,10 @@ using System.Text;
 
 namespace Pr31_ObserverPattern
 {
-    public class Academy : Organization, ISubject
+    public class Academy : Organization
     {
         //private List<IObserver> _students = new();
-        public NotifyHandler? Students;
+        public NotifyHandler? MessageChanged;
         private string _message;
         public string Message
         {
@@ -15,7 +15,7 @@ namespace Pr31_ObserverPattern
             set
             {
                 _message = value;
-                Students();
+                MessageChanged();
             }
         }
 
@@ -25,7 +25,7 @@ namespace Pr31_ObserverPattern
             Address = address;
         }
 
-        public void Attach(IObserver o)
+/*        public void Attach(IObserver o)
         {
             //_students.Add(o);
             Students += new NotifyHandler(o.Update);
@@ -45,6 +45,6 @@ namespace Pr31_ObserverPattern
             //}
             if (Students is not null)
                 Students();
-        }
+        }*/
     }
 }

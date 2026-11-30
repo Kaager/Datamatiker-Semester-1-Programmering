@@ -6,10 +6,10 @@ namespace Pr31_ObserverPattern
 {
     public class Student : Person, IObserver
     {
-        private ISubject _subject;
+        private Academy _subject;
         public string Message { get; set; }
         
-        public Student(ISubject subject, string name)
+        public Student(Academy subject, string name)
             : base(name)
         {
             _subject = subject;

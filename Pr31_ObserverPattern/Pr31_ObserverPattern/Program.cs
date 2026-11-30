@@ -4,30 +4,23 @@
     {
         static void Main(string[] args)
         {
-            ISubject p = new Academy("UCL", "Seebladsgade");
+            Academy p = new Academy("UCL", "Seebladsgade");
 
-            IObserver s1 = new Student(p, "Jens");
-            IObserver s2 = new Student(p, "Niels");
-            IObserver s3 = new Student(p, "Susan");
+            Student s1 = new Student(p, "Jens");
+            Student s2 = new Student(p, "Niels");
+            Student s3 = new Student(p, "Susan");
 
-            //p.Attach(s1);
-            //p.Attach(s2);
-            //p.Attach(s3);
+            p.MessageChanged += s1.Update;
+            p.MessageChanged += s2.Update;
+            p.MessageChanged += s3.Update;
 
-            if (p is Academy pp)
-            {
-                pp.Students += s1.Update;
-                pp.Students += s2.Update;
-                pp.Students += s3.Update;
+            p.Message = "Så er der julefrokost!";
 
-                pp.Message = "Så er der julefrokost!";
+            p.MessageChanged -= s2.Update;
 
-                pp.Students -= s2.Update;
+            p.Message = "Så er der fredagsbar!";
 
-                pp.Message = "Så er der fredagsbar!";
-            }
-            
+            Console.ReadLine();
         }
-
     }
 }
