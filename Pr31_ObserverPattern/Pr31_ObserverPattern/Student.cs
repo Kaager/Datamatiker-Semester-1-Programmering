@@ -13,12 +13,17 @@ namespace Pr31_ObserverPattern
             : base(name)
         {
             _subject = subject;
+            if (subject is Academy academySubject)
+                Message = academySubject.Message;
         }
 
         public void Update()
         {
-            Message = _subject.Message;
-            Console.WriteLine($"Studerende {Name} modtog nyheden '{Message}' fra akademiet {_subject.Name}");
+            if (_subject is Academy academySubject)
+            {
+                Message = academySubject.Message;
+                Console.WriteLine($"Studerende {Name} modtog nyheden '{Message}' fra akademiet {academySubject.Name}");
+            }
         }
     }
 }

@@ -14,11 +14,14 @@
             p.Attach(s2);
             p.Attach(s3);
 
-            p.Message = "Så er der julefrokost!";
+            if (p is Academy aP)
+                aP.Message = "Så er der julefrokost!";
 
             p.Detach(s2);
 
-            p.Message = "Så er der fredagsbar!";
+
+            if (p is Academy aPP)
+                aPP.Message = "Så er der fredagsbar!";
         }
 
     }
