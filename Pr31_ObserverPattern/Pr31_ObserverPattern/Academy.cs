@@ -7,7 +7,7 @@ namespace Pr31_ObserverPattern
     public class Academy : Organization, ISubject
     {
         //private List<IObserver> _students = new();
-        private NotifyHandler? _students;
+        public NotifyHandler? Students;
         private string _message;
         public string Message
         {
@@ -15,7 +15,7 @@ namespace Pr31_ObserverPattern
             set
             {
                 _message = value;
-                Notify();
+                Students();
             }
         }
 
@@ -28,13 +28,13 @@ namespace Pr31_ObserverPattern
         public void Attach(IObserver o)
         {
             //_students.Add(o);
-            _students += new NotifyHandler(o.Update);
+            Students += new NotifyHandler(o.Update);
         }
 
         public void Detach(IObserver o)
         {
             //_students.Remove(o);
-            _students -= new NotifyHandler(o.Update);
+            Students -= new NotifyHandler(o.Update);
         }
 
         public void Notify()
@@ -43,8 +43,8 @@ namespace Pr31_ObserverPattern
             //{
             //    o.Update();
             //}
-            if (_students is not null)
-                _students();
+            if (Students is not null)
+                Students();
         }
     }
 }

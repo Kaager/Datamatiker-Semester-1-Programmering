@@ -10,18 +10,23 @@
             IObserver s2 = new Student(p, "Niels");
             IObserver s3 = new Student(p, "Susan");
 
-            p.Attach(s1);
-            p.Attach(s2);
-            p.Attach(s3);
+            //p.Attach(s1);
+            //p.Attach(s2);
+            //p.Attach(s3);
 
-            if (p is Academy aP)
-                aP.Message = "Så er der julefrokost!";
+            if (p is Academy pp)
+            {
+                pp.Students += s1.Update;
+                pp.Students += s2.Update;
+                pp.Students += s3.Update;
 
-            p.Detach(s2);
+                pp.Message = "Så er der julefrokost!";
 
+                pp.Students -= s2.Update;
 
-            if (p is Academy aPP)
-                aPP.Message = "Så er der fredagsbar!";
+                pp.Message = "Så er der fredagsbar!";
+            }
+            
         }
 
     }
